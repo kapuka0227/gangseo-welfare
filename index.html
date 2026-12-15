@@ -4,439 +4,625 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>강서구 복지사업 한눈에 & 진행 현황</title>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1e40af;
-      --bg: #f1f5f9;
+      --primary: #1a6dff;
+      --primary-dark: #0f52cc;
+      --bg: #f4f7fb;
       --card-bg: #ffffff;
-      --text-main: #0f172a;
-      --text-sub: #475569;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
       --border: #e2e8f0;
-      --star: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background-color: var(--bg); color: var(--text-main); padding: 20px 16px 60px; line-height: 1.5; }
-    .container { max-width: 1120px; margin: 0 auto; }
 
-    /* 상단 히어로 배너 */
-    header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
-      color: #ffffff;
-      padding: 28px 28px 26px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* 상단 배너 */
+    .hero {
+      background: linear-gradient(135deg, #1665f8 0%, #0a47c2 100%);
+      color: #fff;
       border-radius: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.28);
-      position: relative;
-      overflow: hidden;
+      padding: 32px 28px;
+      box-shadow: 0 10px 25px rgba(22, 101, 248, 0.2);
+      margin-bottom: 20px;
     }
-    header::after {
-      content: "";
-      position: absolute;
-      right: -40px;
-      top: -40px;
-      width: 200px;
-      height: 200px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .header-badge {
+
+    .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(4px);
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 12px;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .live-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 8px #4ade80; }
-    header h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-    header p { color: rgba(255, 255, 255, 0.88); font-size: 0.94rem; margin-bottom: 18px; }
 
-    /* 검색창 & 관심사업 영역 */
-    .search-bar-wrap { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .search-input-box { position: relative; flex: 1; min-width: 240px; }
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.95rem;
-      color: #64748b;
-      pointer-events: none;
-    }
-    .search-input {
-      width: 100%;
-      padding: 12px 38px 12px 38px;
-      border: none;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      background: #ffffff;
-      color: var(--text-main);
-      outline: none;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-      transition: 0.2s;
-    }
-    .search-input:focus { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45); }
-    .clear-search {
-      display: none;
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: #e2e8f0;
-      border: none;
-      width: 22px;
-      height: 22px;
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
       border-radius: 50%;
-      font-size: 0.75rem;
-      cursor: pointer;
-      color: #334155;
     }
-    .clear-search.visible { display: block; }
 
-    .toggle-btn {
-      padding: 12px 16px;
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 13px 16px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(4px);
-      font-size: 0.9rem;
+      border: none;
+      font-size: 14px;
+      outline: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .fav-filter-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 0 18px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
       transition: 0.2s;
-      color: #ffffff;
     }
-    .toggle-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .toggle-btn.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+
+    .fav-filter-btn.active {
+      background: #facc15;
+      color: #1e293b;
+      border-color: #facc15;
+    }
 
     /* 카테고리 필터 */
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .filter-btn {
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #334155;
-      transition: 0.2s;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    .category-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
-    .filter-btn:hover { border-color: #cbd5e1; background: #f8fafc; }
-    .filter-btn.active { background: var(--text-main); color: #fff; border-color: var(--text-main); box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15); }
 
-    .status-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.9rem; color: var(--text-sub); padding: 0 2px; }
-    .status-bar strong { color: var(--primary); font-weight: 700; }
+    .cat-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
 
-    /* 카드 그리드 */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; align-items: stretch; }
+    .cat-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .cat-btn.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .status-bar strong {
+      color: var(--primary);
+    }
+
+    /* 카드 그리드 (높이 일직선 정렬 핵심) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 21px; }
+    }
+
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      height: 345px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s, box-shadow 0.18s;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); border-color: #cbd5e1; }
 
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; }
-    .card-top-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .badge-cat { padding: 4px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
-    .badge-dday { padding: 4px 9px; border-radius: 7px; font-size: 0.76rem; font-weight: 600; background: #f1f5f9; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
 
-    .fav-btn {
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .badge-cat {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #eef4ff;
+      color: #1d4ed8;
+    }
+
+    .badge-deadline {
+      max-width: 135px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 9px;
+      color: var(--text-sub);
+    }
+
+    .star-btn {
+      flex-shrink: 0;
       width: 32px;
       height: 32px;
-      font-size: 1.05rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #cbd5e1;
+      font-size: 16px;
       cursor: pointer;
-      color: #94a3b8;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      transition: 0.15s;
     }
-    .fav-btn:hover { background: #f1f5f9; color: #64748b; }
-    .fav-btn.saved { color: var(--star); border-color: #fde68a; background: #fffbeb; }
 
-    .card h2 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-      color: var(--text-main);
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .star-btn.active {
+      color: #f59e0b;
+      border-color: #fde68a;
+      background: #fffbeb;
     }
-    .desc {
-      font-size: 0.87rem;
-      color: var(--text-sub);
-      margin-bottom: 12px;
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 6px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
-      line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 2.6em;
     }
 
-    .info-list {
-      font-size: 0.83rem;
-      color: #334155;
+    .card-summary {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .info-box {
       background: #f8fafc;
-      border: 1px solid #f1f5f9;
-      padding: 11px 12px;
-      border-radius: 10px;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      flex-grow: 1;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       gap: 6px;
     }
-    .info-row {
+
+    .info-line {
       display: -webkit-box;
       -webkit-line-clamp: 2;
-      line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      line-height: 1.42;
+      color: #334155;
     }
-    .info-row strong { color: #0f172a; }
 
-    .card-actions { display: flex; gap: 8px; margin-top: 14px; }
-    .detail-btn {
-      flex: 1;
-      padding: 10px;
+    .info-line strong {
+      color: #0f172a;
+      margin-right: 4px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-detail {
+      padding: 11px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: #fff;
       color: var(--text-main);
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
     }
-    .detail-btn:hover { background: #f1f5f9; }
-    .apply-btn {
-      flex: 1.2;
-      text-align: center;
-      text-decoration: none;
+
+    .btn-detail:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-apply {
+      padding: 11px 10px;
+      border-radius: 10px;
+      border: none;
       background: var(--primary);
       color: #fff;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    .apply-btn:hover { background: var(--primary-dark); }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      background: #fff;
-      border: 1px dashed #cbd5e1;
-      border-radius: 16px;
-      padding: 54px 20px;
-      text-align: center;
-      color: var(--text-sub);
-    }
-
-    /* 맨 위로 버튼 */
-    .top-btn {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-main);
-      font-size: 1.1rem;
+      font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      text-align: center;
+      text-decoration: none;
       cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 900;
-      transition: 0.2s;
     }
-    .top-btn.visible { display: flex; }
-    .top-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* 전체 내용 보기 팝업(모달) */
+    .btn-apply:hover {
+      background: var(--primary-dark);
+    }
+
+    /* 모달 창 */
     .modal-backdrop {
-      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(2px);
-      z-index: 1000;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
+      z-index: 1000;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
       background: #fff;
-      max-width: 600px;
       width: 100%;
+      max-width: 600px;
       max-height: 85vh;
       border-radius: 20px;
-      padding: 26px;
-      overflow-y: auto;
-      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
     }
-    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
-    .modal-header h3 { font-size: 1.3rem; font-weight: 800; color: var(--text-main); }
-    .close-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 10px; font-size: 1.1rem; cursor: pointer; }
-    .modal-section { margin-bottom: 14px; background: #f8fafc; border: 1px solid #f1f5f9; padding: 15px; border-radius: 12px; font-size: 0.92rem; line-height: 1.65; white-space: pre-line; }
-    .modal-section strong { display: block; color: var(--primary); margin-bottom: 5px; font-size: 0.94rem; }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .detail-section {
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 12px;
+    }
+
+    .detail-section h4 {
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .detail-section p {
+      white-space: pre-line;
+      color: #1e293b;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: #fff;
+      border-radius: 18px;
+      border: 1px dashed var(--border);
+      color: var(--text-sub);
+      font-size: 14px;
+      line-height: 1.7;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="header-badge"><span class="live-dot"></span> 공공데이터포털 실시간 연동</div>
+    <header class="hero">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span>공공데이터포털 실시간 연동</span>
+      </div>
       <h1>서울특별시 강서구 복지사업 진행 현황 (<span id="totalCount">0</span>건)</h1>
       <p>강서구민을 위한 맞춤형 지원 혜택 · 키워드 검색과 관심사업 찜하기로 한눈에 확인하세요.</p>
-
-      <div class="search-bar-wrap">
-        <div class="search-input-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" class="search-input" placeholder="검색어 입력 (예: 월세, 법률, 이사비, 어르신, 한부모...)" />
-          <button type="button" id="clearSearchBtn" class="clear-search" title="검색어 지우기">✕</button>
-        </div>
-        <button type="button" id="favOnlyBtn" class="toggle-btn">
-          <span>☆</span> 관심사업만 보기 (<span id="favCount">0</span>)
-        </button>
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="🔍 검색어 입력 (예: 월세, 법률, 이사비, 어르신, 한부모...)"
+        />
+        <button id="favToggleBtn" class="fav-filter-btn">★ 관심사업만 보기 (<span id="favCount">0</span>)</button>
       </div>
     </header>
 
-    <div class="filters" id="filterContainer"></div>
+    <div id="categoryBar" class="category-bar"></div>
 
     <div class="status-bar">
       <div>현재 조건에 맞는 복지사업: <strong id="filteredCount">0</strong>건</div>
-      <div id="activeFilterLabel">전체 분야</div>
+      <div id="currentFilterLabel">전체</div>
     </div>
 
-    <div class="grid" id="cardGrid"></div>
+    <main id="cardGrid" class="grid"></main>
+    <div id="emptyState" class="empty-state" style="display: none;">
+      조건에 일치하는 복지사업이 없습니다.<br />검색어나 필터를 초기화해 보세요.
+    </div>
   </div>
 
-  <button type="button" id="scrollTopBtn" class="top-btn" title="맨 위로">↑</button>
-
-  <!-- 상세 보기 모달 -->
-  <div class="modal-backdrop" id="detailModal">
-    <div class="modal-box">
+  <!-- 상세보기 모달 -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal">
       <div class="modal-header">
-        <div>
-          <span class="badge-cat" id="modalCat" style="display:inline-block; margin-bottom:8px;"></span>
-          <h3 id="modalTitle"></h3>
-        </div>
-        <button class="close-btn" id="closeModalBtn">✕</button>
+        <h2 id="modalTitle">사업명</h2>
+        <button id="closeModalBtn" class="modal-close">✕</button>
       </div>
-      <div class="modal-section">
-        <strong>사업 개요</strong>
-        <span id="modalDesc"></span>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button id="modalCloseFooterBtn" class="btn-detail" style="padding: 11px 20px;">닫기</button>
+        <a id="modalApplyLink" href="#" target="_blank" rel="noopener" class="btn-apply" style="padding: 11px 22px;">신청 사이트 이동 →</a>
       </div>
-      <div class="modal-section">
-        <strong>지원 대상</strong>
-        <span id="modalTarget"></span>
-      </div>
-      <div class="modal-section">
-        <strong>지원 혜택 및 내용</strong>
-        <span id="modalBenefit"></span>
-      </div>
-      <a href="#" target="_blank" id="modalLink" class="apply-btn" style="display:block; padding:13px; font-size:0.96rem;">정부24 / 강서구 상세 공고 바로가기 →</a>
     </div>
   </div>
 
   <script src="data.js"></script>
   <script>
-    const welfareList = typeof realWelfareData !== "undefined" ? realWelfareData : [];
-    document.getElementById("totalCount").textContent = welfareList.length;
-
-    // 분야별 컬러 & 아이콘 매핑
-    const categoryStyles = {
-      "보호·돌봄": { icon: "🤝", bg: "#eff6ff", color: "#1d4ed8" },
-      "행정·안전": { icon: "🛡️", bg: "#f0fdf4", color: "#15803d" },
-      "생활안정": { icon: "💰", bg: "#fff7ed", color: "#c2410c" },
-      "보건·의료": { icon: "🏥", bg: "#ecfeff", color: "#0e7490" },
-      "임신·출산": { icon: "👶", bg: "#fdf2f8", color: "#be185d" },
-      "보육·교육": { icon: "📚", bg: "#f5f3ff", color: "#6d28d9" },
-      "문화·환경": { icon: "🌿", bg: "#f0fdfa", color: "#0f766e" }
-    };
-
-    function getCatStyle(cat) {
-      return categoryStyles[cat] || { icon: "📌", bg: "#eff6ff", color: "#2563eb" };
-    }
-
-    let currentCategory = "전체";
-    let searchKeyword = "";
+    const data = typeof welfareData !== "undefined" ? welfareData : [];
+    let selectedCategory = "전체";
     let showFavOnly = false;
-    let favoriteIds = JSON.parse(localStorage.getItem("gangseo_fav_ids") || "[]");
+    let searchQuery = "";
+    let favorites = JSON.parse(localStorage.getItem("gangseo_favs") || "[]");
 
-    function updateFavCount() {
-      document.getElementById("favCount").textContent = favoriteIds.length;
-    }
-    updateFavCount();
-
-    const filterContainer = document.getElementById("filterContainer");
-    const categories = ["전체", ...new Set(welfareList.map(item => item.category).filter(Boolean))];
-
-    categories.forEach((cat, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "filter-btn" + (idx === 0 ? " active" : "");
-      btn.dataset.category = cat;
-      const icon = cat === "전체" ? "✨" : getCatStyle(cat).icon;
-      btn.textContent = `${icon} ${cat}`;
-      filterContainer.appendChild(btn);
-    });
-
-    function formatDetailText(text) {
-      if (!text) return "상세 공고 참조";
-      return text
-        .replace(/\s*(①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩)/g, "\n$1")
-        .replace(/\s*(※|○)/g, "\n$1")
-        .trim();
+    // 앞부분 불필요한 기호(○, *, - 등) 정리 함수
+    function cleanText(str) {
+      if (!str) return "-";
+      return String(str).replace(/^[\s○●•*\-·]+/, "").trim() || "-";
     }
 
-    function openModal(item) {
-      const st = getCatStyle(item.category);
-      const modalCat = document.getElementById("modalCat");
-      modalCat.textContent = `${st.icon} ${item.category}`;
-      modalCat.style.background = st.bg;
-      modalCat.style.color = st.color;
+    function updateCounts() {
+      document.getElementById("totalCount").textContent = data.length;
+      document.getElementById("favCount").textContent = favorites.length;
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      const cats = ["전체", ...new Set(data.map(item => item.category || "기타"))];
+      bar.innerHTML = cats.map(cat => `
+        <button class="cat-btn ${cat === selectedCategory ? "active" : ""}" data-cat="${cat}">
+          ${cat === "전체" ? "✨ 전체" : cat}
+        </button>
+      `).join("");
+
+      bar.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.dataset.cat;
+          renderCategories();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardGrid");
+      const empty = document.getElementById("emptyState");
+
+      const filtered = data.filter(item => {
+        const matchCat = selectedCategory === "전체" || (item.category || "기타") === selectedCategory;
+        const matchFav = !showFavOnly || favorites.includes(item.id);
+        const q = searchQuery.toLowerCase();
+        const matchSearch = !q || [item.title, item.summary, item.target, item.benefit, item.category]
+          .some(field => (field || "").toLowerCase().includes(q));
+        return matchCat && matchFav && matchSearch;
+      });
+
+      document.getElementById("filteredCount").textContent = filtered.length;
+      document.getElementById("currentFilterLabel").textContent =
+        showFavOnly ? `★ 관심사업 (${selectedCategory})` : selectedCategory;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+      grid.innerHTML = filtered.map(item => {
+        const isFav = favorites.includes(item.id);
+        const deadlineText = cleanText(item.deadline || "상시신청");
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="badges">
+                <span class="badge-cat">${item.category || "생활안정"}</span>
+                <span class="badge-deadline" title="${deadlineText}">${deadlineText}</span>
+              </div>
+              <button class="star-btn ${isFav ? "active" : ""}" data-id="${item.id}" title="관심사업 찜하기">
+                ${isFav ? "★" : "☆"}
+              </button>
+            </div>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-summary">${cleanText(item.summary)}</p>
+            <div class="info-box">
+              <div class="info-line"><strong>대상:</strong>${cleanText(item.target)}</div>
+              <div class="info-line"><strong>혜택:</strong>${cleanText(item.benefit)}</div>
+            </div>
+            <div class="card-actions">
+              <button class="btn-detail" data-id="${item.id}">전체 내용 보기</button>
+              <a class="btn-apply" href="${item.url || "https://www.gov.kr"}" target="_blank" rel="noopener">신청 바로가기 →</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".star-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          if (favorites.includes(id)) {
+            favorites = favorites.filter(f => f !== id);
+          } else {
+            favorites.push(id);
+          }
+          localStorage.setItem("gangseo_favs", JSON.stringify(favorites));
+          updateCounts();
+          renderCards();
+        });
+      });
+
+      grid.querySelectorAll(".btn-detail").forEach(btn => {
+        btn.addEventListener("click", () => openModal(btn.dataset.id));
+      });
+    }
+
+    function openModal(id) {
+      const item = data.find(d => d.id === id);
+      if (!item) return;
 
       document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalDesc").textContent = item.desc || "상세 공고 참조";
-      document.getElementById("modalTarget").textContent = formatDetailText(item.target);
-      document.getElementById("modalBenefit").textContent = formatDetailText(item.benefit);
-      document.getElementById("modalLink").href = item.link;
+      document.getElementById("modalApplyLink").href = item.url || "https://www.gov.kr";
+
+      const sections = [
+        { label: "사업 요약", value: cleanText(item.summary) },
+        { label: "지원 대상", value: cleanText(item.target) },
+        { label: "지원 내용 및 혜택", value: cleanText(item.benefit) },
+        { label: "신청 기한", value: cleanText(item.deadline || "상시신청") },
+        { label: "신청 방법", value: cleanText(item.method || "관할 동주민센터 방문 또는 정부24 온라인 신청") },
+        { label: "문의처", value: cleanText(item.contact || "서울특별시 강서구청 및 각 동주민센터") }
+      ];
+
+      document.getElementById("modalBody").innerHTML = sections.map(sec => `
+        <div class="detail-section">
+          <h4>${sec.label}</h4>
+          <p>${sec.value}</p>
+        </div>
+      `).join("");
+
       document.getElementById("detailModal").classList.add("open");
     }
 
     document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("open");
+    });
+    document.getElementById("modalCloseFooterBtn").addEventListener("click", () => {
       document.getElementById("detailModal").classList.remove("open");
     });
     document.getElementById("detailModal").addEventListener("click", (e) => {
@@ -445,116 +631,19 @@
       }
     });
 
-    function toggleFavorite(id) {
-      if (favoriteIds.includes(id)) {
-        favoriteIds = favoriteIds.filter(favId => favId !== id);
-      } else {
-        favoriteIds.push(id);
-      }
-      localStorage.setItem("gangseo_fav_ids", JSON.stringify(favoriteIds));
-      updateFavCount();
-      renderCards();
-    }
-
-    function renderCards() {
-      const grid = document.getElementById("cardGrid");
-      grid.innerHTML = "";
-
-      const kw = searchKeyword.trim().toLowerCase();
-
-      const filtered = welfareList.filter(item => {
-        const matchCat = currentCategory === "전체" || item.category === currentCategory;
-        const matchFav = !showFavOnly || favoriteIds.includes(item.id);
-        const matchKw = !kw ||
-          (item.title && item.title.toLowerCase().includes(kw)) ||
-          (item.desc && item.desc.toLowerCase().includes(kw)) ||
-          (item.target && item.target.toLowerCase().includes(kw)) ||
-          (item.benefit && item.benefit.toLowerCase().includes(kw));
-
-        return matchCat && matchFav && matchKw;
-      });
-
-      document.getElementById("filteredCount").textContent = filtered.length;
-      document.getElementById("activeFilterLabel").textContent =
-        `${currentCategory}${showFavOnly ? " · 관심사업만" : ""}${kw ? ` · "${searchKeyword}" 검색` : ""}`;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">조건에 일치하는 복지사업이 없습니다.<br/>검색어나 필터를 초기화해 보세요.</div>`;
-        return;
-      }
-
-      filtered.forEach(item => {
-        const isSaved = favoriteIds.includes(item.id);
-        const st = getCatStyle(item.category);
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <div class="card-top-left">
-                <span class="badge-cat" style="background:${st.bg}; color:${st.color};">${st.icon} ${item.category}</span>
-                <span class="badge-dday">${item.periodText || "상시신청"}</span>
-              </div>
-              <button type="button" class="fav-btn ${isSaved ? "saved" : ""}" title="관심사업 저장">${isSaved ? "★" : "☆"}</button>
-            </div>
-            <h2>${item.title}</h2>
-            <p class="desc">${item.desc}</p>
-            <div class="info-list">
-              <div class="info-row"><strong>대상:</strong> ${item.target}</div>
-              <div class="info-row"><strong>혜택:</strong> ${item.benefit}</div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="detail-btn">전체 내용 보기</button>
-            <a href="${item.link}" target="_blank" class="apply-btn">신청 바로가기 →</a>
-          </div>
-        `;
-        card.querySelector(".fav-btn").addEventListener("click", () => toggleFavorite(item.id));
-        card.querySelector(".detail-btn").addEventListener("click", () => openModal(item));
-        grid.appendChild(card);
-      });
-    }
-
-    const searchInput = document.getElementById("searchInput");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
-
-    searchInput.addEventListener("input", (e) => {
-      searchKeyword = e.target.value;
-      clearSearchBtn.classList.toggle("visible", searchKeyword.length > 0);
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
       renderCards();
     });
 
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      searchKeyword = "";
-      clearSearchBtn.classList.remove("visible");
-      renderCards();
-    });
-
-    const favOnlyBtn = document.getElementById("favOnlyBtn");
-    favOnlyBtn.addEventListener("click", () => {
+    document.getElementById("favToggleBtn").addEventListener("click", (e) => {
       showFavOnly = !showFavOnly;
-      favOnlyBtn.classList.toggle("active", showFavOnly);
-      favOnlyBtn.querySelector("span").textContent = showFavOnly ? "★" : "☆";
+      e.currentTarget.classList.toggle("active", showFavOnly);
       renderCards();
     });
 
-    filterContainer.addEventListener("click", (e) => {
-      if (!e.target.classList.contains("filter-btn")) return;
-      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
-      e.target.classList.add("active");
-      currentCategory = e.target.dataset.category;
-      renderCards();
-    });
-
-    const scrollTopBtn = document.getElementById("scrollTopBtn");
-    window.addEventListener("scroll", () => {
-      scrollTopBtn.classList.toggle("visible", window.scrollY > 300);
-    });
-    scrollTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
+    updateCounts();
+    renderCategories();
     renderCards();
   </script>
 </body>
