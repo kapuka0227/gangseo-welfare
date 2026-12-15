@@ -154,20 +154,20 @@
       color: var(--primary);
     }
 
-    /* 카드 그리드 (높이 일직선 정렬 핵심) */
+    /* 카드 그리드: 정확한 3등분 & 높이 일직선 정렬 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
       align-items: stretch;
     }
 
     @media (max-width: 960px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
-      .grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
       .hero h1 { font-size: 21px; }
     }
 
@@ -178,6 +178,7 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
+      min-width: 0;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
       transition: transform 0.18s, box-shadow 0.18s;
     }
@@ -290,6 +291,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       color: #334155;
+      word-break: keep-all;
     }
 
     .info-line strong {
@@ -300,19 +302,28 @@
     .card-actions {
       margin-top: auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
-    .btn-detail {
-      padding: 11px 10px;
+    .btn-detail,
+    .btn-apply {
+      height: 42px;
+      padding: 0 10px;
       border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-detail {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text-main);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .btn-detail:hover {
@@ -320,16 +331,10 @@
     }
 
     .btn-apply {
-      padding: 11px 10px;
-      border-radius: 10px;
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
       text-decoration: none;
-      cursor: pointer;
     }
 
     .btn-apply:hover {
@@ -479,8 +484,8 @@
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-footer">
-        <button id="modalCloseFooterBtn" class="btn-detail" style="padding: 11px 20px;">닫기</button>
-        <a id="modalApplyLink" href="#" target="_blank" rel="noopener" class="btn-apply" style="padding: 11px 22px;">신청 사이트 이동 →</a>
+        <button id="modalCloseFooterBtn" class="btn-detail" style="padding: 0 20px;">닫기</button>
+        <a id="modalApplyLink" href="#" target="_blank" rel="noopener" class="btn-apply" style="padding: 0 22px;">신청 사이트 이동 →</a>
       </div>
     </div>
   </div>
@@ -493,7 +498,6 @@
     let searchQuery = "";
     let favorites = JSON.parse(localStorage.getItem("gangseo_favs") || "[]");
 
-    // 앞부분 불필요한 기호(○, *, - 등) 정리 함수
     function cleanText(str) {
       if (!str) return "-";
       return String(str).replace(/^[\s○●•*\-·]+/, "").trim() || "-";
