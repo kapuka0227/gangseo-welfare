@@ -241,6 +241,18 @@ const welfareData = [
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128739&bnefType=all&svcId=315000000277"
   },
   {
+    "id": "315000000278",
+    "title": "강서구 임신부 가사돌봄서비스",
+    "category": "임신·출산",
+    "summary": "강서구 거주 임신부(임신판정~ 출산전) 가구에 기본 가사서비스 및 병원동행서비스 지원",
+    "target": "강서구에 주민등록을 두고 거주하는 임신부(임신 판정~출산 전)\r\n소득기준 없음",
+    "benefit": "지원내용: 기본 가사서비스 및 병원동행서비스 최대 10회 지원\r\n청소, 빨래, 설거지 등 기본 가사서비스 제공\r\n서비스 1회 당 4시간(30분 휴게시간 포함)\r\n이용요금: 평일 75,000원 / 토요일 80,000원\r\n이용자 부담금: 평일 7,000원 / 토요일 8,000원\r\n이용요금은 서비스 운영업체에 직접 납부\r\n저소득층의 경우 구에서 자부담금 지원: 기초생활수급자, 차상위계층, 한부모가족(별도 증명서 제출 필요)\r\n이용기간: 선정통보일 ~ 출산 전\r\n익년도 출산예정자의 경우 2026. 12. 31.까지 서비스 이용 가능\r\n서비스 신청 후 5일이 지나도 결과 통보가 오지 않는 경우 담당 부서로 연락하시기 바랍니다.",
+    "deadline": "2026.03.23~2026.08.23",
+    "method": "방문신청",
+    "contact": "출산보육과/02-2600-6967",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2138116&bnefType=all&svcId=315000000278"
+  },
+  {
     "id": "315000000280",
     "title": "생활주변 위험수목 정비지원",
     "category": "생활안정",
