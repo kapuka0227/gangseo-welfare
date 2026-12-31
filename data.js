@@ -145,6 +145,18 @@ const welfareData = [
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2112701&bnefType=all&svcId=315000000262"
   },
   {
+    "id": "315000000263",
+    "title": "강서 생활민원기동대 서비스",
+    "category": "주거·자립",
+    "summary": "지원내용: 소규모 주거불편사항 수리 및 교체\r\n지원규모: 1가구당 연4회 이내(1회 5만원)",
+    "target": "지원대상: 사회적 취약계층 지원\r\n재료비 지원대상자: 국민기초생활보장법에 따른 수급자. 법정차상위계층, 장애정도가 심한 장애인, 한부모가족 지원법에 의한 한부모가족,\r\n                                      65세이상 독거노인, 65세이상 조부모와 만18세 이하인 손자녀로 구성된 조손가정\r\n재료비 본인부담대상자: 65세이상 노약자로 구성된 세대, 가구내 등록장애인이 포함된 세대, 다세대 다가구 주택 거주 1인 가구, 동장 추천 세대\r\n제외대상: 150세대 이상 공동주택(아파트) 거주자, 빈집, 오피스텔, 사업장, 상시 관리업체가 있는 주택은 제외",
+    "benefit": "지원대상: 사회적 취약계층 지원\r\n재료비 지원대상자: 국민기초생활보장법에 따른 수급자. 법정차상위계층, 장애정도가 심한 장애인, 한부모가족 지원법에 의한 한부모가족,\r\n                                      65세이상 독거노인, 65세이상 조부모와 만18세 이하인 손자녀로 구성된 조손가정\r\n재료비 본인부담대상자: 65세이상 노약자로 구성된 세대, 가구내 등록장애인이 포함된 세대, 다세대 다가구 주택 거주 1인 가구\r\n제외대상: 150세대 이상 공동주택(아파트) 거주자, 빈집, 오피스텔, 사업장, 상시 관리업체가 있는 주택은 제외\r\n지원내용: 가정 내 전기 설비 분야의 소규모 정비\r\n전구 형광등 콘센트 등 교체, 수도꼭지, 수전, 세면대 부속 교체, 못박기, 실리콘 보수 등\r\n지원규모: 1가구당 연4회 이내(1회 재료비 5만원상당)",
+    "deadline": "상시신청",
+    "method": "기타 온라인신청||직접입력",
+    "contact": "02-2600-1104/02-2600-6695",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2112702&bnefType=all&svcId=315000000263"
+  },
+  {
     "id": "315000000264",
     "title": "무인민원발급기 수수료 일부 면제",
     "category": "생활안정",
@@ -323,6 +335,18 @@ const welfareData = [
     "method": "방문신청||직접입력",
     "contact": "의약과/0226005953",
     "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2169522&bnefType=all&svcId=315000000290"
+  },
+  {
+    "id": "315000000291",
+    "title": "안심장비 지원",
+    "category": "생활안정",
+    "summary": "1인가구, 스토킹범죄피해자 등 주거안전 취약가구에 안심 장비 지원",
+    "target": "1인거주가구\r\n스토킹범죄피해자\r\n주거안전취약가구 (주거침입범죄 피해자, 여성, 노인, 아동 등)",
+    "benefit": "안심장비 지원\r\n스마트홈카메라\r\n도어락지문방지필름\r\n스마트문열림센서\r\n창문잠금장치 등",
+    "deadline": "접수기관 별 상이",
+    "method": "방문신청",
+    "contact": "강서구청 출산보육과/02-2600-6039",
+    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2168596&bnefType=all&svcId=315000000291"
   },
   {
     "id": "315000000293",
